@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, Cambria, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-navy: var(--navy);
+  --color-risk-high: var(--risk-high);
+  --color-risk-medium: var(--risk-medium);
+  --color-risk-low: var(--risk-low);
+}
+
+:root {
+  /* Legal Light Theme: Ivory Paper, Deep Navy, Muted Gold */
+  --background: #f6f3ec;
+  --foreground: #10213a;
+  --card: #fffdf8;
+  --card-foreground: #10213a;
+  --popover: #fffdf8;
+  --popover-foreground: #10213a;
+  --primary: #10213a;
+  --primary-foreground: #f8f5ee;
+  --secondary: #ebe5d8;
+  --secondary-foreground: #10213a;
+  --muted: #efeae0;
+  --muted-foreground: #526074;
+  --accent: #e6dcc6;
+  --accent-foreground: #10213a;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --border: #d8cfc0;
+  --input: #d8cfc0;
+  --ring: #a88438;
+  --gold: #a88438;
+  --navy: #10213a;
+  --risk-high: #b91c1c;
+  --risk-medium: #b45309;
+  --risk-low: #15803d;
+}
+
+.dark {
+  /* Legal Dark Theme: Midnight Navy, Warm Parchment Ink, Antique Gold */
+  --background: #0b1626;
+  --foreground: #f2ece0;
+  --card: #122138;
+  --card-foreground: #f2ece0;
+  --popover: #162844;
+  --popover-foreground: #f2ece0;
+  --primary: #c9a34e;
+  --primary-foreground: #0b1626;
+  --secondary: #1b2f4d;
+  --secondary-foreground: #f2ece0;
+  --muted: #172943;
+  --muted-foreground: #a8b5c8;
+  --accent: #22385a;
+  --accent-foreground: #f2ece0;
+  --destructive: #ef4444;
+  --destructive-foreground: #0b1626;
+  --border: #253b5c;
+  --input: #253b5c;
+  --ring: #c9a34e;
+  --gold: #c9a34e;
+  --navy: #0b1626;
+  --risk-high: #f87171;
+  --risk-medium: #fbbf24;
+  --risk-low: #4ade80;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-serif);
+}

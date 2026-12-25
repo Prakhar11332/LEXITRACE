@@ -1,0 +1,85 @@
+{
+  "module": "M3 - Cross-Clause Contradiction Detection",
+  "dataset": "ContractNLI test split (balanced subset, zero-shot DeBERTa-v3-small) + 5 planted cases",
+  "model": "cross-encoder/nli-deberta-v3-small",
+  "pairs_evaluated": 240,
+  "available_test_counts": {
+    "entailment": 968,
+    "contradiction": 220,
+    "notmentioned": 903
+  },
+  "three_class_accuracy": 0.6375,
+  "three_class_macro_f1": 0.6404,
+  "contradiction_binary": {
+    "precision": 0.7101,
+    "recall": 0.6125,
+    "f1": 0.6577
+  },
+  "per_class": {
+    "contradiction": {
+      "precision": 0.7101,
+      "recall": 0.6125,
+      "f1": 0.6577,
+      "support": 80
+    },
+    "entailment": {
+      "precision": 0.7759,
+      "recall": 0.5625,
+      "f1": 0.6522,
+      "support": 80
+    },
+    "notmentioned": {
+      "precision": 0.5221,
+      "recall": 0.7375,
+      "f1": 0.6114,
+      "support": 80
+    }
+  },
+  "planted_contradictions": {
+    "passed": 5,
+    "total": 5,
+    "accuracy": 1.0,
+    "cases": [
+      {
+        "case": "notice_period_conflict",
+        "expected_contradiction": true,
+        "detected_contradiction": true,
+        "count": 1,
+        "correct": true,
+        "top_explanation": "DeBERTa-v3 NLI flagged these semantically related clauses as conflicting (100% contradiction probability, 0.84 similarity)."
+      },
+      {
+        "case": "liability_cap_conflict",
+        "expected_contradiction": true,
+        "detected_contradiction": true,
+        "count": 1,
+        "correct": true,
+        "top_explanation": "One clause caps liability while the other states unlimited/uncapped liability. (DeBERTa-v3 NLI contradiction score: 100%.)"
+      },
+      {
+        "case": "governing_law_conflict",
+        "expected_contradiction": true,
+        "detected_contradiction": true,
+        "count": 1,
+        "correct": true,
+        "top_explanation": "Clauses specify different governing jurisdictions: California vs New York. (DeBERTa-v3 NLI contradiction score: 100%.)"
+      },
+      {
+        "case": "assignment_conflict",
+        "expected_contradiction": true,
+        "detected_contradiction": true,
+        "count": 1,
+        "correct": true,
+        "top_explanation": "One clause prohibits assignment while the other permits free assignment without consent. (DeBERTa-v3 NLI contradiction score: 100%.)"
+      },
+      {
+        "case": "clean_control",
+        "expected_contradiction": false,
+        "detected_contradiction": false,
+        "count": 0,
+        "correct": true,
+        "top_explanation": ""
+      }
+    ]
+  }
+}

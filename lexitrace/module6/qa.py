@@ -247,7 +247,11 @@ def answer_question(
     q_tokens = {
         t
         for t in _tokenize(question)
-        if t not in {"what", "when", "where", "who", "how", "is", "are", "the", "a", "an", "in", "of", "to", "for", "this", "does", "can", "any", "do"}
+        if t not in {
+            "what", "when", "where", "who", "how", "many", "much", "is", "are",
+            "the", "a", "an", "in", "of", "to", "for", "this", "does", "can",
+            "any", "do", "per", "agreement", "contract", "document", "clause",
+        }
     }
     top_tokens = set(_tokenize(top.full_text + " " + top.heading))
     lexical_overlap = len(q_tokens & top_tokens) / max(1, len(q_tokens)) if q_tokens else 0.0
@@ -256,7 +260,7 @@ def answer_question(
     weak_evidence = (
         top.dense_score < min_dense_score
         and lexical_overlap < min_lexical_overlap
-    ) or top.dense_score < 0.20
+    ) or top.dense_score < 0.25
 
     if weak_evidence:
         return QAResponse(

@@ -1,0 +1,101 @@
+{
+  "module": "M1 - Legal Document Processing",
+  "dataset": "CUAD v1 (PDF vs TXT)",
+  "docs_evaluated": 15,
+  "avg_char_error_rate": 0.0531,
+  "avg_char_similarity": 0.9469,
+  "avg_token_recall": 0.9964,
+  "note": "CER proxy = 1 - SequenceMatcher ratio on normalized first 15,000 chars per contract.",
+  "samples": [
+    {
+      "document": "ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT.txt",
+      "pages": 11,
+      "char_error_rate": 0.0147,
+      "token_recall": 0.9989
+    },
+    {
+      "document": "ACCURAYINC_09_01_2010-EX-10.31-DISTRIBUTOR AGREEMENT.txt",
+      "pages": 32,
+      "char_error_rate": 0.1117,
+      "token_recall": 0.9978
+    },
+    {
+      "document": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT.txt",
+      "pages": 13,
+      "char_error_rate": 0.066,
+      "token_recall": 0.9931
+    },
+    {
+      "document": "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement.txt",
+      "pages": 14,
+      "char_error_rate": 0.0033,
+      "token_recall": 0.9981
+    },
+    {
+      "document": "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT.txt",
+      "pages": 8,
+      "char_error_rate": 0.0046,
+      "token_recall": 1.0
+    },
+    {
+      "document": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT.txt",
+      "pages": 6,
+      "char_error_rate": 0.0023,
+      "token_recall": 1.0
+    },
+    {
+      "document": "AMERICASSHOPPINGMALLINC_12_10_1999-EX-10.2-SITE DEVELOPMENT AND HOSTING AGREEMENT.txt",
+      "pages": 5,
+      "char_error_rate": 0.0075,
+      "token_recall": 0.9986
+    },
+    {
+      "document": "ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATION AGREEMENT.txt",
+      "pages": 15,
+      "char_error_rate": 0.0189,
+      "token_recall": 0.9973
+    },
+    {
+      "document": "ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING AGREEMENT.txt",
+      "pages": 28,
+      "char_error_rate": 0.022,
+      "token_recall": 0.9879
+    },
+    {
+      "document": "ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT.txt",
+      "pages": 6,
+      "char_error_rate": 0.0003,
+      "token_recall": 1.0
+    },
+    {
+      "document": "AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement.txt",
+      "pages": 63,
+      "char_error_rate": 0.0915,
+      "token_recall": 0.9988
+    },
+    {
+      "document": "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_Content License Agreement.txt",
+      "pages": 10,
+      "char_error_rate": 0.2384,
+      "token_recall": 0.9958
+    },
+    {
+      "document": "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.34_11788308_EX-10.34_Sponsorship Agreement.txt",
+      "pages": 10,
+      "char_error_rate": 0.1064,
+      "token_recall": 0.9965
+    },
+    {
+      "document": "Antares Pharma, Inc. - Manufacturing Agreement.txt",
+      "pages": 49,
+      "char_error_rate": 0.0656,
+      "token_recall": 0.9876
+    },
+    {
+      "document": "ArcGroupInc_20171211_8-K_EX-10.1_10976103_EX-10.1_Sponsorship Agreement.txt",
+      "pages": 4,
+      "char_error_rate": 0.0429,
+      "token_recall": 0.9954
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "module": "M5 - Obligation & Deadline Extraction",
+  "lexdemod": {
+    "unique_sentences": 1066,
+    "deontic_precision": 0.6189,
+    "deontic_recall": 0.9525,
+    "deontic_f1": 0.7503,
+    "obligation_prohibition_precision": 0.5792,
+    "obligation_prohibition_recall": 0.9373,
+    "obligation_prohibition_f1": 0.716
+  },
+  "cuad_date_extraction": {
+    "contracts_evaluated": 79,
+    "matched": 54,
+    "accuracy": 0.6835
+  }
+}

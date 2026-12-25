@@ -1,0 +1,12 @@
+{
+  "module": "M4 - Contract Version Intelligence",
+  "dataset": "CUAD-derived version pairs with answer key",
+  "pairs_evaluated": 25,
+  "tp": 90,
+  "fp": 16,
+  "fn": 0,
+  "precision": 0.8491,
+  "recall": 1.0,
+  "f1": 0.9184,
+  "material_change_recall": 0.9265
+}

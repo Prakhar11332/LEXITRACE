@@ -1,0 +1,70 @@
+{
+  "module": "M6 - Evidence-Linked Hybrid RAG QA",
+  "dataset": "LegalBench-RAG (cuad + contractnli) + 5 unanswerable questions",
+  "overall": {
+    "queries_evaluated": 120,
+    "recall_at_1": 0.225,
+    "recall_at_3": 0.575,
+    "recall_at_5": 0.8,
+    "precision_at_1": 0.225,
+    "precision_at_3": 0.2611,
+    "precision_at_5": 0.2533
+  },
+  "by_benchmark": {
+    "cuad": {
+      "queries_evaluated": 60,
+      "recall_at_1": 0.05,
+      "recall_at_3": 0.3833,
+      "recall_at_5": 0.7,
+      "precision_at_1": 0.05,
+      "precision_at_3": 0.1556,
+      "precision_at_5": 0.1833
+    },
+    "contractnli": {
+      "queries_evaluated": 60,
+      "recall_at_1": 0.4,
+      "recall_at_3": 0.7667,
+      "recall_at_5": 0.9,
+      "precision_at_1": 0.4,
+      "precision_at_3": 0.3667,
+      "precision_at_5": 0.3233
+    }
+  },
+  "unanswerable": {
+    "abstained": 4,
+    "total": 5,
+    "abstention_rate": 0.8,
+    "questions": [
+      {
+        "question": "What is the company's employee dental insurance copay?",
+        "answer": "Not found",
+        "abstained": true,
+        "confidence": 0.2645
+      },
+      {
+        "question": "Who is the captain of the cricket team in this agreement?",
+        "answer": "Not found",
+        "abstained": true,
+        "confidence": 0.205
+      },
+      {
+        "question": "What is the flight departure gate and baggage allowance?",
+        "answer": "Not found",
+        "abstained": true,
+        "confidence": 0.1325
+      },
+      {
+        "question": "How many sick leave days are granted per calendar year?",
+        "answer": "\"This Agreement shall remain in effect for three (3) years from the Effective Date, and confidentiality obligations shall survive termination for two (2) additional years.\" \u2014 Clause [section_2], Page 1",
+        "abstained": false,
+        "confidence": 0.2005
+      },
+      {
+        "question": "What is the monthly residential rent and pet deposit fee?",
+        "answer": "Not found",
+        "abstained": true,
+        "confidence": 0.1118
+      }
+    ]
+  }
+}

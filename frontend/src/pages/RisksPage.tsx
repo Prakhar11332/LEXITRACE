@@ -110,7 +110,7 @@ export function RisksPage() {
                       {clause.one_sided && <Badge variant="gold">One-sided</Badge>}
                       <Badge variant={variant}>{clause.risk_level} Risk</Badge>
                       <span className="text-xs font-semibold text-muted-foreground ml-1">
-                        {Math.round(clause.confidence * 100)}% • p.{clause.page}
+                        {clause.source === "rule" ? "Rule match" : `${Math.round(clause.confidence * 100)}%`} • p.{clause.page}
                       </span>
                     </div>
                   </div>

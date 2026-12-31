@@ -29,13 +29,23 @@ _CATEGORY_DESCRIPTIONS = {
     "Other": "Standard or informational clause with no primary risk category detected.",
 }
 
-_LIABILITY_HIGH_TERMS = (
-    "uncapped",
-    "unlimited",
-    "liquidated damages",
-    "consequential",
-    "indirect damages",
-    "without limitation",
+_LIABILITY_UNCAPPED_RE = re.compile(
+    r"\b(uncapped|unlimited(?:\s+liability)?|liquidated\s+damages|no\s+cap|without\s+cap|without\s+limit(?:ation)?)\b",
+    re.IGNORECASE,
+)
+_LIABILITY_DAMAGES_RE = re.compile(
+    r"\b(consequential|indirect\s+damages|punitive\s+damages|special\s+damages)\b",
+    re.IGNORECASE,
+)
+_LIABILITY_EXCLUSION_RE = re.compile(
+    r"\b(shall\s+not\s+be\s+liable|not\s+be\s+liable|in\s+no\s+event\s+shall|"
+    r"no\s+liability\s+for|excludes?\s+(?:all\s+|any\s+)?liability|disclaims?\s+(?:all\s+|any\s+)?liability|"
+    r"neither\s+party\s+shall\s+be\s+liable)\b",
+    re.IGNORECASE,
+)
+_BENIGN_WITHOUT_LIMITATION_RE = re.compile(
+    r"\bincluding,?\s+without\s+limitation\b|\bwithout\s+limitation\s+to\s+the\s+foregoing\b",
+    re.IGNORECASE,
 )
 _LIABILITY_CAP_TERMS = (
     "shall not exceed",
@@ -43,6 +53,7 @@ _LIABILITY_CAP_TERMS = (
     "aggregate liability",
     "maximum liability",
     "limited to the fees",
+    "total liability",
 )
 _RESTRICTIVE_HIGH_TERMS = (
     "non-compete",
@@ -233,15 +244,24 @@ def _apply_rule_categories(
     return None
 
 
+def _strip_benign_phrases(text: str) -> str:
+    """Remove boilerplate like 'including without limitation' before uncapped checks."""
+    return _BENIGN_WITHOUT_LIMITATION_RE.sub(" ", text)
+
+
 def _determine_risk_level(category: str, confidence: float, text: str, one_sided: bool) -> str:
     """Assign High, Medium, or Low risk using category, cues, and one-sidedness."""
     if category == "Other":
         return "Medium" if one_sided else "Low"
 
     lowered = text.lower()
+    cleaned_for_uncap = _strip_benign_phrases(lowered)
 
     if category == "Indemnity":
-        if one_sided or any(t in lowered for t in ("without limitation", "any and all", "third party claim", "sole negligence", "uncapped")):
+        if one_sided or any(
+            t in cleaned_for_uncap
+            for t in ("without limitation", "any and all", "third party claim", "sole negligence", "uncapped")
+        ):
             return "High"
         return "Medium"
 
@@ -251,11 +271,18 @@ def _determine_risk_level(category: str, confidence: float, text: str, one_sided
         return "Medium"
 
     if category == "Liability":
-        if any(t in lowered for t in _LIABILITY_HIGH_TERMS) or one_sided:
+        is_exclusion = bool(_LIABILITY_EXCLUSION_RE.search(lowered))
+        is_cap = any(t in lowered for t in _LIABILITY_CAP_TERMS)
+        # Explicit uncapped/unlimited/liquidated damages always remain High (unless phrase was benign).
+        if _LIABILITY_UNCAPPED_RE.search(cleaned_for_uncap) or one_sided:
             return "High"
-        if any(t in lowered for t in _LIABILITY_CAP_TERMS):
+        # Protective exclusions (e.g. "shall not be liable for indirect damages") and caps are Medium.
+        if is_exclusion or is_cap:
             return "Medium"
-        return "High" if confidence >= 0.55 else "Medium"
+        # Affirmative exposure to consequential/indirect damages (not excluded) is High.
+        if _LIABILITY_DAMAGES_RE.search(lowered):
+            return "High"
+        return "Medium"
 
     if category == "Restrictive":
         if "non-exclusive" in lowered and not any(
@@ -338,11 +365,12 @@ def _build_explanation(
         return summary
 
     tag = "[Rule-based]" if source == "rule" else "[ML]"
+    score_label = "Rule match" if source == "rule" else f"{confidence:.0%} confidence"
     terms_note = f" Key signals: {', '.join(key_terms)}." if key_terms else ""
     sided_note = f" One-sided flag: {one_sided_reason}" if one_sided else ""
     if category == "Other" and one_sided:
         return f"Medium risk flag on standard clause.{sided_note}"
-    return f"{tag} {risk_level} {category} risk ({confidence:.0%} confidence). {summary}{terms_note}{sided_note}"
+    return f"{tag} {risk_level} {category} risk ({score_label}). {summary}{terms_note}{sided_note}"
 
 
 def analyze_clauses(

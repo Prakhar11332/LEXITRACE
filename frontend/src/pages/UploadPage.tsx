@@ -22,6 +22,20 @@ export function UploadPage() {
     );
   };
 
+  const formatFetchError = (err: unknown) => {
+    const msg = err instanceof Error ? err.message : "Analysis failed.";
+    if (msg.toLowerCase().includes("failed to fetch")) {
+      return "Cannot reach the LexiTrace backend (127.0.0.1:8000). Make sure uvicorn is running and try again.";
+    }
+    return msg;
+  };
+
+  const markRunningStepsError = (message: string) => {
+    setSteps((prev) =>
+      prev.map((s) => (s.status === "running" ? { ...s, status: "error", message } : s))
+    );
+  };
+
   const runStreamAnalysis = async (targetFile: File) => {
     setError("");
     setIsRunning(true);
@@ -74,7 +88,9 @@ export function UploadPage() {
         }
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Analysis failed.");
+      const msg = formatFetchError(err);
+      markRunningStepsError(msg);
+      setError(msg);
     } finally {
       setIsRunning(false);
     }
@@ -95,7 +111,9 @@ export function UploadPage() {
       setAnalysis(data);
       setTimeout(() => navigate("/overview"), 350);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Sample run failed.");
+      const msg = formatFetchError(err);
+      markRunningStepsError(msg);
+      setError(msg);
     } finally {
       setIsRunning(false);
     }
